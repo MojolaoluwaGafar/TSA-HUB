@@ -1,0 +1,6 @@
+# Keep LF line endings in the repo on every OS (matches Prettier's endOfLine)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
