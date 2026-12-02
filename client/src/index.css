@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * TSA Hub design tokens.
+ * :root holds the raw values (shadcn/ui reads these names); @theme exposes them as Tailwind
+ * utilities, e.g. bg-background, text-muted-foreground, border-border, bg-track-cyber-tint.
+ */
+:root {
+  --radius: 14px;
+
+  --background: #f5f6fa;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #2f5bea;
+  --primary-foreground: #ffffff;
+  --secondary: #e8eeff;
+  --secondary-foreground: #2f5bea;
+  --muted: #eef0f5;
+  --muted-foreground: #586174;
+  --accent: #e8eeff;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --border: #e5e7ef;
+  --input: #e5e7ef;
+  --ring: #2f5bea;
+}
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Cards use rounded-xl (= 14px), which is also what shadcn's Card uses. */
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 6px);
+  --radius-lg: calc(var(--radius) - 4px);
+  --radius-xl: var(--radius);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Track colours: strong / tint. Utilities like text-track-data, bg-track-data-tint. */
+@theme {
+  --color-track-fullstack: #2f5bea;
+  --color-track-fullstack-tint: #e8eeff;
+  --color-track-data: #0e8a74;
+  --color-track-data-tint: #ddf4ef;
+  --color-track-cyber: #6d3fd1;
+  --color-track-cyber-tint: #efe8fd;
+  --color-track-design: #e2541b;
+  --color-track-design-tint: #fdede3;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight;
+  }
+}
